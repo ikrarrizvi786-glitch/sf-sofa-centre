@@ -13,7 +13,7 @@ import { StickyContact } from './components/StickyContact';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1E1E1E] flex flex-col selection:bg-[#C5A059]/20 selection:text-[#1A1A1A] pb-16 sm:pb-0">
+    <div className="min-h-screen bg-white text-[#1F2937] flex flex-col selection:bg-[#FDE047] selection:text-[#9D174D] pb-16 sm:pb-0">
       {/* Sticky Navigation Header */}
       <Navbar />
 

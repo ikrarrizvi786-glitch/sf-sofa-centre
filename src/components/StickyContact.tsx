@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/sofaData';
+import { WhatsAppLogo, PhoneCallLogo } from './BrandIcons';
 
 export const StickyContact: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -25,73 +25,81 @@ export const StickyContact: React.FC = () => {
       {/* ========================================================================= */}
       <div
         id="mobile-sticky-bottom-bar"
-        className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#161618]/95 backdrop-blur-md border-t border-[#2F2F36] p-2.5 shadow-2xl safe-area-bottom"
+        className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-rose-200 p-2.5 shadow-2xl safe-area-bottom"
       >
-        <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-          {/* Call Now Button */}
+        <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
+          {/* Call Now Circular Action Button */}
           <a
             id="mobile-sticky-call-btn"
             href={BUSINESS_INFO.callUrl}
-            className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#27272A] active:bg-[#3F3F46] text-white text-xs font-bold transition-all border border-[#3F3F46] shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-[#16A34A] active:bg-[#15803D] text-white text-xs font-bold transition-all shadow-md active:scale-95"
           >
-            <div className="w-5 h-5 rounded-full bg-[#C5A059] flex items-center justify-center text-black shrink-0">
-              <Phone className="w-3 h-3" />
+            <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+              <PhoneCallLogo className="w-4 h-4" />
             </div>
             <span>Call Now</span>
           </a>
 
-          {/* WhatsApp Us Button */}
+          {/* WhatsApp Us Circular Action Button */}
           <a
             id="mobile-sticky-whatsapp-btn"
             href={BUSINESS_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#25D366] active:bg-[#20BD5A] text-white text-xs font-bold transition-all shadow-md"
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-[#25D366] active:bg-[#20BD5A] text-white text-xs font-bold transition-all shadow-md active:scale-95"
           >
-            <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>WhatsApp Us</span>
+            <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+              <WhatsAppLogo className="w-4 h-4" />
+            </div>
+            <span>WhatsApp</span>
           </a>
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. DESKTOP FLOATING ACTION BUTTONS (LOWER RIGHT SIDE)                    */}
+      {/* 2. DESKTOP FLOATING CIRCULAR ACTION BUTTONS (LOWER RIGHT SIDE)           */}
       {/* ========================================================================= */}
       <div
         id="desktop-floating-contact"
-        className={`hidden sm:flex flex-col items-end gap-3 fixed bottom-6 right-6 z-40 transition-all duration-300 ${
+        className={`hidden sm:flex flex-col items-end gap-3.5 fixed bottom-6 right-6 z-40 transition-all duration-300 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {/* Floating WhatsApp Button with Tooltip */}
-        <a
-          id="desktop-floating-whatsapp"
-          href={BUSINESS_INFO.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center gap-3 p-3.5 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95"
-          aria-label="Chat on WhatsApp"
-        >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold pl-1">
-            WhatsApp Us
+        {/* Floating Circular WhatsApp Button (Real WhatsApp Green #25D366) */}
+        <div className="relative group flex items-center">
+          {/* Hover Floating Label Tag */}
+          <span className="absolute right-16 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 bg-[#141416] text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl border border-[#2F2F36] translate-x-2 group-hover:translate-x-0">
+            Chat on WhatsApp
           </span>
-          <MessageCircle className="w-6 h-6" />
-        </a>
+          <a
+            id="desktop-floating-whatsapp"
+            href={BUSINESS_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-2xl hover:shadow-[0_0_20px_rgba(37,211,102,0.6)] transition-all duration-200 hover:scale-110 active:scale-95 flex items-center justify-center border-2 border-white/30"
+            aria-label="Chat on WhatsApp"
+          >
+            <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25 pointer-events-none" />
+            <WhatsAppLogo className="w-7 h-7 relative z-10 text-white" />
+          </a>
+        </div>
 
-        {/* Floating Call Button with Tooltip */}
-        <a
-          id="desktop-floating-call"
-          href={BUSINESS_INFO.callUrl}
-          className="group flex items-center gap-3 p-3.5 bg-[#1A1A1A] hover:bg-[#2A2A2E] text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-200 border border-[#333338] hover:scale-105 active:scale-95"
-          aria-label="Call SF Sofa Centre"
-        >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold text-[#E5C583] pl-1">
+        {/* Floating Circular Call Button (Dialer Green #16A34A) */}
+        <div className="relative group flex items-center">
+          {/* Hover Floating Label Tag */}
+          <span className="absolute right-16 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 bg-[#141416] text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl border border-[#2F2F36] translate-x-2 group-hover:translate-x-0">
             Call: 9313643395
           </span>
-          <div className="w-6 h-6 rounded-full bg-[#C5A059] flex items-center justify-center text-black">
-            <Phone className="w-3.5 h-3.5" />
-          </div>
-        </a>
+          <a
+            id="desktop-floating-call"
+            href={BUSINESS_INFO.callUrl}
+            className="relative w-14 h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-2xl hover:shadow-[0_0_20px_rgba(22,163,74,0.6)] transition-all duration-200 hover:scale-110 active:scale-95 flex items-center justify-center border-2 border-white/30"
+            aria-label="Call SF Sofa Centre"
+          >
+            <span className="absolute inset-0 rounded-full bg-[#16A34A] animate-ping opacity-20 pointer-events-none" />
+            <PhoneCallLogo className="w-6 h-6 relative z-10 text-white" />
+          </a>
+        </div>
       </div>
     </>
   );
